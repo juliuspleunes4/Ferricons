@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # A new egui release opens a pull request here. CI then shows whether Ferricons
+  # still builds, and "widen" keeps the old egui versions in the allowed range.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: widen
+    commit-message:
+      prefix: "chore"
+    groups:
+      egui:
+        patterns:
+          - "egui"
+          - "eframe"
+    labels:
+      - dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore"
+    labels:
+      - dependencies
