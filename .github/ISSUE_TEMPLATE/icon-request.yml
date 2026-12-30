@@ -1,0 +1,75 @@
+name: Icon request
+description: Suggest a new icon for the set.
+title: "icon: "
+labels: ["icon request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Ferricons keeps one icon per concept and no variants, so please check
+        the [catalogue](https://github.com/juliuspleunes4/Ferricons#-the-catalogue) first.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Lowercase words joined with `-`, for example `globe-lock`.
+      placeholder: globe-lock
+    validations:
+      required: true
+  - type: textarea
+    id: concept
+    attributes:
+      label: What should it show?
+      description: Describe the shape in a sentence or two. A rough sketch or a reference link also helps.
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Where would you use it?
+      description: A button, a menu item, a status message? A real example makes the case.
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Why do the current icons not work?
+      description: Name the closest icons in the set and say what is missing. This is not a variant of an existing icon, right?
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Arrows & navigation
+        - Actions
+        - Files & storage
+        - Status & feedback
+        - Media
+        - Interface & objects
+        - Developer
+        - Code & systems
+        - Time
+        - Tools & craft
+        - Text & reading
+        - Devices & media
+        - Communication
+        - Commerce & work
+        - Places & travel
+        - Nature & weather
+        - Life & play
+        - AI
+        - A new category
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checklist
+      options:
+        - label: I looked through the catalogue and this is not a duplicate or a variant of an existing icon.
+          required: true
+        - label: I am fine with the icon being drawn in the Ferricons style and released under the MIT license.
+          required: true
+        - label: I might want to draw it myself (see CONTRIBUTING.md).
