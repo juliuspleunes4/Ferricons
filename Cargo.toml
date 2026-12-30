@@ -1,0 +1,42 @@
+[package]
+name = "ferricons"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.95"
+description = "303 tiny, crisp stroke icons for egui. No images, fonts or textures: 68 bytes per icon, drawn by egui itself."
+license = "MIT"
+repository = "https://github.com/juliuspleunes4/Ferricons"
+homepage = "https://github.com/juliuspleunes4/Ferricons"
+documentation = "https://docs.rs/ferricons"
+readme = "README.md"
+keywords = ["egui", "icons", "gui", "svg", "ui"]
+categories = ["gui", "graphics"]
+exclude = ["/docs/", "/tools/", "/.github/", "/target/", "/Cargo.lock"]
+
+[features]
+default = ["egui"]
+# egui widgets and painting helpers.
+egui = ["dep:egui"]
+# `Icon::to_svg()` for exporting an icon as an SVG string.
+svg = []
+
+[dependencies]
+egui = { version = "0.38", default-features = false, optional = true }
+
+[dev-dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[[example]]
+name = "gallery"
+required-features = ["egui"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
