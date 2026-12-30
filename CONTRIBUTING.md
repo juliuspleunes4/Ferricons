@@ -94,6 +94,16 @@ chore: update egui to 0.39
 Keep pull requests small. One new icon, or a few related ones, per pull request is ideal.
 Include a screenshot from the gallery if you can.
 
+## Releasing
+
+For maintainers.
+
+1. Bump `version` in `Cargo.toml`, and the compatibility table in the README if egui changed.
+2. Move the *Unreleased* notes in `CHANGELOG.md` under the new version and date.
+3. Run `cargo fmt --check`, `cargo clippy --all-features --all-targets` and `cargo test --all-features`.
+4. Commit as `chore: release x.y.z`, then `cargo publish`.
+5. Tag `vx.y.z` and create the GitHub release with the changelog notes.
+
 ## License
 
 By contributing you agree that your work is released under the [MIT license](LICENSE).

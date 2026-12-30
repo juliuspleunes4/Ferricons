@@ -131,6 +131,20 @@ The minimum supported Rust version is 1.95, the same as egui 0.38.
 
 <br>
 
+## 🔀 Compatibility
+
+Ferricons draws with egui, so each release is tied to an egui version.
+
+| Ferricons | egui | Rust |
+|---|---|---|
+| 1.0 | 0.38 | 1.95 |
+
+egui ships a new `0.x` about every two months. When it does, a dependency bot opens a pull request, CI shows whether Ferricons still builds, and a new minor release follows (1.1, 1.2, and so on). When the egui API did not change, the supported range is widened instead of replaced, so one release covers several egui versions. Older Ferricons releases keep working with the egui version they list.
+
+Icon additions are minor releases, and fixes to a single icon are patch releases. The icon names and constants will not change within 1.x.
+
+<br>
+
 ## 🎨 Design principles
 
 One person's idea of consistent is another's inconsistent, so the rules are written down, and a unit test enforces the one that can be checked.
