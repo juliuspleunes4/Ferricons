@@ -433,7 +433,7 @@ cargo test                             # safe margin, unique names, no degenerat
 
 ## 📄 License
 
-MIT. Use it, change it, ship it.
+MIT. Use it, change it, ship it. See the [LICENSE](LICENSE) file for the full license text.
 
 <div align="center">
 
