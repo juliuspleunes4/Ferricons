@@ -1,12 +1,12 @@
 version: 2
 updates:
-  # A new egui release opens a pull request here. CI then shows whether Ferricons
-  # still builds, and "widen" keeps the old egui versions in the allowed range.
+  # A new egui release opens a pull request here and CI shows whether Ferricons
+  # still builds. Dependabot replaces the egui requirement, so when the API did
+  # not change, widen the range by hand (for example ">=0.38, <0.40") before merging.
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
-    versioning-strategy: widen
     commit-message:
       prefix: "chore"
     groups:
