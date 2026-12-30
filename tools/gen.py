@@ -243,7 +243,7 @@ def svg_of(segs, size=48, sw=1.5, color="currentColor"):
     if d:
         parts.append(f'<path d="{" ".join(d)}"/>')
     return (
-        f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="{color}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="{color}" '
         f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{"".join(parts)}</svg>'
     )
 
